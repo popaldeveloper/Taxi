@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Core user account profile and RBAC metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["PASSENGER", "DRIVER", "ADMIN"] },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ur"] },
+        "city": { "type": "string" },
+        "blocked": { "type": "boolean" },
+        "photoUri": { "type": "string" },
+        "fcmToken": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "fullName", "email", "phone", "role", "preferredLanguage", "city", "blocked", "createdAt", "updatedAt"]
+    },
+    "Passenger": {
+      "title": "Passenger",
+      "description": "Passenger profile and trip count summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "defaultCity": { "type": "string" },
+        "totalTrips": { "type": "integer" },
+        "blocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "phone", "defaultCity", "totalTrips", "blocked", "createdAt", "updatedAt"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Intercity driver profile, CNIC/licence verification, availability, and earnings summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "cnicNumber": { "type": "string" },
+        "licenseNumber": { "type": "string" },
+        "cnicPhotoUri": { "type": "string" },
+        "licensePhotoUri": { "type": "string" },
+        "profilePhotoUri": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "vehicleSummary": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "online": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "totalTrips": { "type": "integer" },
+        "totalEarningsPkr": { "type": "integer" },
+        "rating": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "ratingSum": { "type": "integer" },
+        "lastRatedBookingId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "phone", "city", "cnicNumber", "licenseNumber", "verificationStatus", "online", "blocked", "totalTrips", "totalEarningsPkr", "rating", "createdAt", "updatedAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Registered private car assigned to a driver.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "makeModel": { "type": "string" },
+        "plateNumber": { "type": "string" },
+        "color": { "type": "string" },
+        "year": { "type": "integer" },
+        "vehicleClass": { "type": "string", "enum": ["STANDARD", "EXECUTIVE", "SUV"] },
+        "seats": { "type": "integer" },
+        "acAvailable": { "type": "boolean" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "driverId", "makeModel", "plateNumber", "color", "year", "vehicleClass", "seats", "acAvailable", "approved", "createdAt", "updatedAt"]
+    },
+    "Route": {
+      "title": "Route",
+      "description": "Admin-managed intercity route between Quetta and Karachi.",
+      "type": "object",
+      "properties": {
+        "routeCode": { "type": "string", "enum": ["QUETTA_TO_KARACHI", "KARACHI_TO_QUETTA"] },
+        "originEn": { "type": "string" },
+        "originUr": { "type": "string" },
+        "destinationEn": { "type": "string" },
+        "destinationUr": { "type": "string" },
+        "distanceKm": { "type": "integer" },
+        "estimatedHours": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["routeCode", "originEn", "originUr", "destinationEn", "destinationUr", "distanceKm", "estimatedHours", "active", "createdAt", "updatedAt"]
+    },
+    "Fare": {
+      "title": "Fare",
+      "description": "Admin-controlled fare and 5% platform commission rate per route and car class.",
+      "type": "object",
+      "properties": {
+        "routeCode": { "type": "string", "enum": ["QUETTA_TO_KARACHI", "KARACHI_TO_QUETTA"] },
+        "vehicleClass": { "type": "string", "enum": ["STANDARD", "EXECUTIVE", "SUV"] },
+        "baseFarePkr": { "type": "integer" },
+        "commissionRate": { "type": "number" },
+        "currency": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["routeCode", "vehicleClass", "baseFarePkr", "commissionRate", "currency", "active", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Private intercity taxi booking record.",
+      "type": "object",
+      "properties": {
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerPhone": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "vehicleSummary": { "type": "string" },
+        "routeCode": { "type": "string", "enum": ["QUETTA_TO_KARACHI", "KARACHI_TO_QUETTA"] },
+        "pickupAddress": { "type": "string" },
+        "dropoffAddress": { "type": "string" },
+        "travelDate": { "type": "string" },
+        "travelTime": { "type": "string" },
+        "vehicleClass": { "type": "string", "enum": ["STANDARD", "EXECUTIVE", "SUV"] },
+        "passengerCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "farePkr": { "type": "integer" },
+        "commissionPkr": { "type": "integer" },
+        "driverEarningPkr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "ASSIGNED", "IN_PROGRESS", "COMPLETED", "CANCELLED"] },
+        "paymentMethod": { "type": "string", "enum": ["CASH"] },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "CASH_PAID"] },
+        "cancellationReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passengerId", "passengerName", "passengerPhone", "driverId", "routeCode", "pickupAddress", "dropoffAddress", "travelDate", "travelTime", "vehicleClass", "passengerCount", "farePkr", "commissionPkr", "driverEarningPkr", "status", "paymentMethod", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Cash trip payment and 5% commission ledger entry.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "amountPkr": { "type": "integer" },
+        "commissionPkr": { "type": "integer" },
+        "driverNetPkr": { "type": "integer" },
+        "method": { "type": "string", "enum": ["CASH"] },
+        "status": { "type": "string", "enum": ["CASH_COLLECTED", "COMMISSION_SETTLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "passengerId", "driverId", "amountPkr", "commissionPkr", "driverNetPkr", "method", "status", "createdAt", "updatedAt"]
+    },
+    "Earning": {
+      "title": "Earning",
+      "description": "Driver trip earnings with 5% admin commission breakdown.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "grossFarePkr": { "type": "integer" },
+        "commissionRate": { "type": "number" },
+        "commissionPkr": { "type": "integer" },
+        "netEarningPkr": { "type": "integer" },
+        "settled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverId", "bookingId", "grossFarePkr", "commissionRate", "commissionPkr", "netEarningPkr", "settled", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Bilingual in-app notification for passengers, drivers, or admin broadcasts.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleUr": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "bodyUr": { "type": "string" },
+        "type": { "type": "string", "enum": ["BOOKING", "VERIFICATION", "SYSTEM", "PAYMENT"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "titleEn", "titleUr", "bodyEn", "bodyUr", "type", "read", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Passenger rating (1-5 stars) and review comment for a driver after a completed trip.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "driverId": { "type": "string" },
+        "routeCode": { "type": "string", "enum": ["QUETTA_TO_KARACHI", "KARACHI_TO_QUETTA"] },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "passengerId", "passengerName", "driverId", "routeCode", "rating", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Passenger or driver support complaint submitted for admin review and resolution.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "reporterRole": { "type": "string", "enum": ["PASSENGER", "DRIVER"] },
+        "bookingId": { "type": "string" },
+        "category": { "type": "string", "enum": ["SERVICE", "FARE", "DRIVER_BEHAVIOR", "SAFETY", "APP_ISSUE"] },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reporterName", "reporterRole", "category", "subject", "description", "status", "createdAt", "updatedAt"]
+    },
+    "SosAlert": {
+      "title": "SosAlert",
+      "description": "Emergency SOS alert sent by a passenger during an active trip with live status and location.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerPhone": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverPhone": { "type": "string" },
+        "vehicleSummary": { "type": "string" },
+        "routeCode": { "type": "string", "enum": ["QUETTA_TO_KARACHI", "KARACHI_TO_QUETTA"] },
+        "tripStatus": { "type": "string", "enum": ["ASSIGNED", "IN_PROGRESS"] },
+        "pickupAddress": { "type": "string" },
+        "dropoffAddress": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "hasLiveGps": { "type": "boolean" },
+        "locationLabel": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "ACKNOWLEDGED", "RESOLVED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "passengerId", "passengerName", "passengerPhone", "driverId", "routeCode", "tripStatus", "pickupAddress", "dropoffAddress", "hasLiveGps", "locationLabel", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles and RBAC metadata" },
+    "/passengers/{passengerId}": { "schema": "Passenger", "description": "Passenger profiles" },
+    "/drivers/{driverId}": { "schema": "Driver", "description": "Driver profiles, verification status, and aggregate star rating" },
+    "/drivers/{driverId}/ratings/{ratingId}": { "schema": "Review", "description": "Per-trip passenger star ratings stored inside the drivers collection" },
+    "/vehicles/{vehicleId}": { "schema": "Vehicle", "description": "Registered driver vehicles" },
+    "/routes/{routeId}": { "schema": "Route", "description": "Quetta-Karachi intercity routes" },
+    "/fareSettings/{fareId}": { "schema": "Fare", "description": "Admin-controlled fares" },
+    "/bookings/{bookingId}": { "schema": "Booking", "description": "Intercity taxi bookings" },
+    "/payments/{paymentId}": { "schema": "Payment", "description": "Cash payment records" },
+    "/driverEarnings/{earningId}": { "schema": "Earning", "description": "Driver earnings and 5% commission records" },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "Bilingual notifications" },
+    "/reviews/{reviewId}": { "schema": "Review", "description": "Passenger ratings and reviews for completed trips" },
+    "/complaints/{complaintId}": { "schema": "Complaint", "description": "Passenger and driver complaints managed by admin" },
+    "/sosAlerts/{alertId}": { "schema": "SosAlert", "description": "Emergency SOS alerts from passengers during active trips" }
+  }
+}

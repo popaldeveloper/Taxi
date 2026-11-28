@@ -1,0 +1,6 @@
+{
+  "name": "Quetta Karachi Taxi",
+  "description": "Intercity private taxi booking between Quetta and Karachi with Passenger, Driver, and Admin interfaces, Urdu/English support, and Firebase backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

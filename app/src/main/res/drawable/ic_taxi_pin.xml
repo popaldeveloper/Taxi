@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <!-- Outer dark charcoal ring for high contrast on map tiles -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M20,2C10.06,2 2,10.06 2,20C2,29.94 10.06,38 20,38C29.94,38 38,29.94 38,20C38,10.06 29.94,2 20,2Z" />
+    <!-- Inner bold taxi yellow badge -->
+    <path
+        android:fillColor="#FFCC00"
+        android:pathData="M20,5C11.72,5 5,11.72 5,20C5,28.28 11.72,35 20,35C28.28,35 35,28.28 35,20C35,11.72 28.28,5 20,5Z" />
+    <!-- Directional heading arrow / vehicle pointer pointing North (0 deg bearing) -->
+    <path
+        android:fillColor="#18181B"
+        android:pathData="M20,9.5L28,27.5L20,23.8L12,27.5Z" />
+</vector>
